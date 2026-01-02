@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPACE SHOOTER</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/animations.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading" class="screen">
+        <div class="loading-container">
+            <h1 class="game-title">SPACE SHOOTER</h1>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">Loading game assets...</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menu" class="screen hidden">
+        <div class="menu-container">
+            <h1 class="game-title">SPACE SHOOTER</h1>
+            <div class="menu-buttons">
+                <button onclick="startGame()" class="menu-btn">START GAME</button>
+                <button onclick="showHighscores()" class="menu-btn">HIGH SCORES</button>
+                <button onclick="showControls()" class="menu-btn">CONTROLS</button>
+                <button onclick="toggleMusic()" class="menu-btn">MUSIC: ON</button>
+                <button onclick="window.close()" class="menu-btn exit-btn">EXIT</button>
+            </div>
+            <div class="player-input">
+                <input type="text" id="playerName" placeholder="Enter your name" maxlength="10" value="PILOT">
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game" class="screen hidden">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- HUD -->
+        <div class="hud">
+            <div class="hud-left">
+                <div class="hud-item">
+                    <div class="hud-label">SHIELD</div>
+                    <div class="hud-bar">
+                        <div id="shieldBar" class="hud-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div class="hud-item">
+                    <div class="hud-label">SCORE</div>
+                    <div id="score" class="hud-value">0</div>
+                </div>
+            </div>
+            
+            <div class="hud-center">
+                <div class="hud-item">
+                    <div class="hud-label">LEVEL</div>
+                    <div id="level" class="hud-value">1</div>
+                </div>
+            </div>
+            
+            <div class="hud-right">
+                <div class="hud-item">
+                    <div class="hud-label">LIVES</div>
+                    <div id="lives" class="hud-value">3</div>
+                </div>
+                <div class="hud-item">
+                    <div class="hud-label">MISSILES</div>
+                    <div id="missiles" class="hud-value">3</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game Messages -->
+        <div id="gameMessages"></div>
+        
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="pause-menu hidden">
+            <h2>GAME PAUSED</h2>
+            <button onclick="resumeGame()">RESUME</button>
+            <button onclick="restartGame()">RESTART</button>
+            <button onclick="showMainMenu()">MAIN MENU</button>
+        </div>
+    </div>
+
+    <!-- High Scores Screen -->
+    <div id="highscores" class="screen hidden">
+        <div class="scores-container">
+            <h2>HIGH SCORES</h2>
+            <div id="scoresList" class="scores-list">
+                <!-- Scores will be loaded here -->
+            </div>
+            <button onclick="showMainMenu()" class="back-btn">BACK</button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOver" class="screen hidden">
+        <div class="game-over-container">
+            <h2>GAME OVER</h2>
+            <div class="final-score">SCORE: <span id="finalScore">0</span></div>
+            <div class="game-over-buttons">
+                <button onclick="restartGame()">PLAY AGAIN</button>
+                <button onclick="submitScore()">SUBMIT SCORE</button>
+                <button onclick="showMainMenu()">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls Screen -->
+    <div id="controls" class="screen hidden">
+        <div class="controls-container">
+            <h2>CONTROLS</h2>
+            <div class="controls-list">
+                <div class="control-item">
+                    <span class="control-key">WASD / ARROWS</span>
+                    <span class="control-desc">Move Ship</span>
+                </div>
+                <div class="control-item">
+                    <span class="control-key">SPACE / CLICK</span>
+                    <span class="control-desc">Fire Weapon</span>
+                </div>
+                <div class="control-item">
+                    <span class="control-key">M</span>
+                    <span class="control-desc">Fire Missile</span>
+                </div>
+                <div class="control-item">
+                    <span class="control-key">ESC</span>
+                    <span class="control-desc">Pause Game</span>
+                </div>
+                <div class="control-item">
+                    <span class="control-key">P</span>
+                    <span class="control-desc">Toggle Power-ups</span>
+                </div>
+            </div>
+            <button onclick="showMainMenu()" class="back-btn">BACK</button>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <!-- We'll use Web Audio API for sound effects -->
+    </audio>
+
+    <!-- Scripts -->
+    <script src="/static/js/particles.js"></script>
+    <script src="/static/js/game.js"></script>
+    
+    <script>
+        // Show loading screen first
+        setTimeout(() => {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('menu').classList.remove('hidden');
+        }, 2000);
+        
+        // Simple sound toggle
+        function toggleMusic() {
+            const btn = document.querySelector('[onclick="toggleMusic()"]');
+            const music = document.getElementById('bgMusic');
+            if (btn.textContent.includes('ON')) {
+                btn.textContent = 'MUSIC: OFF';
+                if (music) music.pause();
+            } else {
+                btn.textContent = 'MUSIC: ON';
+                if (music) music.play().catch(e => console.log('Audio error:', e));
+            }
+        }
+        
+        // Screen navigation
+        function startGame() {
+            document.getElementById('menu').classList.add('hidden');
+            document.getElementById('game').classList.remove('hidden');
+            if (typeof initGame === 'function') {
+                initGame();
+            }
+        }
+        
+        function showHighscores() {
+            loadHighscores();
+            document.getElementById('menu').classList.add('hidden');
+            document.getElementById('highscores').classList.remove('hidden');
+        }
+        
+        function showControls() {
+            document.getElementById('menu').classList.add('hidden');
+            document.getElementById('controls').classList.remove('hidden');
+        }
+        
+        function showMainMenu() {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            // Show menu
+            document.getElementById('menu').classList.remove('hidden');
+            
+            // Stop game if running
+            if (window.game && window.game.stopGame) {
+                window.game.stopGame();
+            }
+        }
+        
+        function resumeGame() {
+            if (window.game && window.game.togglePause) {
+                window.game.togglePause();
+            }
+        }
+        
+        function restartGame() {
+            if (window.game && window.game.restartGame) {
+                window.game.restartGame();
+            }
+            document.getElementById('gameOver').classList.add('hidden');
+            document.getElementById('game').classList.remove('hidden');
+        }
+        
+        function submitScore() {
+            const playerName = document.getElementById('playerName').value || 'PILOT';
+            const score = window.game ? window.game.score : 0;
+            
+            fetch('/api/highscores', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({player: playerName, score: score})
+            })
+            .then(() => {
+                showHighscores();
+            })
+            .catch(err => {
+                console.error('Error submitting score:', err);
+                showHighscores();
+            });
+        }
+        
+        function loadHighscores() {
+            fetch('/api/highscores')
+                .then(res => res.json())
+                .then(scores => {
+                    const list = document.getElementById('scoresList');
+                    list.innerHTML = '';
+                    scores.forEach((score, index) => {
+                        const item = document.createElement('div');
+                        item.className = 'score-item';
+                        item.innerHTML = `
+                            <span class="score-rank">${index + 1}.</span>
+                            <span class="score-name">${score.player}</span>
+                            <span class="score-points">${score.score.toLocaleString()}</span>
+                        `;
+                        list.appendChild(item);
+                    });
+                })
+                .catch(err => {
+                    console.error('Error loading scores:', err);
+                    document.getElementById('scoresList').innerHTML = 
+                        '<div class="error">Failed to load scores</div>';
+                });
+        }
+        
+        // Global game functions
+        window.showGameOver = function(score) {
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('game').classList.add('hidden');
+            document.getElementById('gameOver').classList.remove('hidden');
+        };
+        
+        window.updateHUD = function(data) {
+            if (data.score !== undefined) {
+                document.getElementById('score').textContent = data.score;
+            }
+            if (data.level !== undefined) {
+                document.getElementById('level').textContent = data.level;
+            }
+            if (data.lives !== undefined) {
+                document.getElementById('lives').textContent = data.lives;
+            }
+            if (data.shield !== undefined) {
+                document.getElementById('shieldBar').style.width = data.shield + '%';
+            }
+            if (data.missiles !== undefined) {
+                document.getElementById('missiles').textContent = data.missiles;
+            }
+        };
+        
+        window.showMessage = function(text, color = '#ff0') {
+            const messages = document.getElementById('gameMessages');
+            const msg = document.createElement('div');
+            msg.className = 'game-message';
+            msg.textContent = text;
+            msg.style.color = color;
+            messages.appendChild(msg);
+            
+            setTimeout(() => {
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 500);
+            }, 2000);
+        };
+        
+        window.togglePauseMenu = function(show) {
+            const menu = document.getElementById('pauseMenu');
+            if (show) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        };
+    </script>
+    <script>
+    // Debug logging
+    console.log("Game loading...");
+    
+    // Check if canvas exists
+    const canvas = document.getElementById('gameCanvas');
+    if (canvas) {
+        console.log("Canvas found:", canvas.width, "x", canvas.height);
+    } else {
+        console.error("Canvas not found!");
+    }
+    
+    // Check if game.js loaded
+    if (typeof SpaceShooterGame === 'function') {
+        console.log("Game class loaded");
+    } else {
+        console.error("Game class not loaded!");
+    }
+    
+    // Force show game screen for testing
+    window.debugStartGame = function() {
+        console.log("Debug: Starting game");
+        document.getElementById('menu').classList.add('hidden');
+        document.getElementById('game').classList.remove('hidden');
+        
+        // Create game instance
+        window.game = new SpaceShooterGame();
+        console.log("Game started!");
+    };
+</script>
+<!-- Add this button to your menu-buttons div -->
+<button onclick="debugStartGame()" class="menu-btn" style="background: #ff0; color: #000;">
+    DEBUG TEST
+</button>
+</body>
+</html>

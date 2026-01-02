@@ -1,0 +1,298 @@
+/* ADDITIONAL ANIMATIONS FOR GAME EFFECTS */
+
+/* Star twinkle effect */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Explosion effect */
+.explosion {
+    position: absolute;
+    border-radius: 50%;
+    animation: explode 0.8s forwards;
+    pointer-events: none;
+}
+
+@keyframes explode {
+    0% { 
+        transform: scale(0.1); 
+        opacity: 1; 
+        box-shadow: 
+            0 0 10px #ff5500,
+            0 0 20px #ff5500,
+            0 0 30px #ff5500;
+    }
+    50% { 
+        transform: scale(2); 
+        opacity: 0.8; 
+        box-shadow: 
+            0 0 20px #ffff00,
+            0 0 40px #ffff00,
+            0 0 60px #ffff00;
+    }
+    100% { 
+        transform: scale(3); 
+        opacity: 0; 
+        box-shadow: 
+            0 0 30px #ffffff,
+            0 0 60px #ffffff,
+            0 0 90px #ffffff;
+    }
+}
+
+/* Power-up collection effect */
+.powerup-collect {
+    position: absolute;
+    animation: collect 0.6s forwards;
+    pointer-events: none;
+}
+
+@keyframes collect {
+    0% { 
+        transform: scale(1) rotate(0deg); 
+        opacity: 1; 
+        filter: brightness(1) blur(0);
+    }
+    100% { 
+        transform: scale(3) rotate(360deg); 
+        opacity: 0; 
+        filter: brightness(3) blur(5px);
+    }
+}
+
+/* Hit effect */
+.hit-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.3) 0%, transparent 70%);
+    animation: hitFlash 0.3s forwards;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes hitFlash {
+    0% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+/* Shield effect */
+.shield-bubble {
+    position: absolute;
+    border: 2px solid #00ffff;
+    border-radius: 50%;
+    animation: shieldPulse 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes shieldPulse {
+    0%, 100% { 
+        transform: scale(1); 
+        opacity: 0.5; 
+        box-shadow: 0 0 10px #00ffff;
+    }
+    50% { 
+        transform: scale(1.1); 
+        opacity: 0.8; 
+        box-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff;
+    }
+}
+
+/* Missile trail */
+.missile-trail {
+    position: absolute;
+    background: linear-gradient(to right, #ff8800, #ffff00);
+    border-radius: 50%;
+    animation: trailFade 0.5s forwards;
+    pointer-events: none;
+}
+
+@keyframes trailFade {
+    0% { 
+        transform: scale(0.5); 
+        opacity: 0.8; 
+    }
+    100% { 
+        transform: scale(2); 
+        opacity: 0; 
+    }
+}
+
+/* Level up effect */
+.level-up {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4em;
+    font-weight: 900;
+    color: #ffff00;
+    text-shadow: 
+        0 0 10px #ffff00,
+        0 0 20px #ffff00,
+        0 0 30px #ffff00;
+    animation: levelUp 1.5s forwards;
+    pointer-events: none;
+    z-index: 20;
+}
+
+@keyframes levelUp {
+    0% { 
+        transform: translate(-50%, -50%) scale(0.1); 
+        opacity: 0; 
+        letter-spacing: -20px;
+    }
+    20% { 
+        transform: translate(-50%, -50%) scale(1.2); 
+        opacity: 1; 
+        letter-spacing: 10px;
+    }
+    80% { 
+        transform: translate(-50%, -50%) scale(1); 
+        opacity: 1; 
+        letter-spacing: 5px;
+    }
+    100% { 
+        transform: translate(-50%, -50%) scale(3); 
+        opacity: 0; 
+        letter-spacing: 30px;
+    }
+}
+
+/* Combo effect */
+.combo-effect {
+    position: absolute;
+    font-size: 2.5em;
+    font-weight: 900;
+    color: #ff00ff;
+    text-shadow: 
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff,
+        0 0 30px #ff00ff;
+    animation: comboBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    pointer-events: none;
+    z-index: 15;
+}
+
+@keyframes comboBounce {
+    0% { 
+        transform: scale(0.3) rotate(-10deg); 
+        opacity: 0; 
+    }
+    50% { 
+        transform: scale(1.2) rotate(5deg); 
+        opacity: 1; 
+    }
+    100% { 
+        transform: scale(1) rotate(0deg); 
+        opacity: 1; 
+    }
+}
+
+/* Boss spawn effect */
+.boss-spawn {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 150px;
+    background: radial-gradient(ellipse at center, #ff00ff 0%, transparent 70%);
+    animation: bossSpawn 2s forwards;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes bossSpawn {
+    0% { 
+        width: 10px; 
+        height: 5px; 
+        opacity: 0; 
+        filter: blur(20px);
+    }
+    50% { 
+        width: 400px; 
+        height: 200px; 
+        opacity: 0.8; 
+        filter: blur(10px);
+    }
+    100% { 
+        width: 300px; 
+        height: 150px; 
+        opacity: 0; 
+        filter: blur(20px);
+    }
+}
+
+/* Screen shake for damage */
+.screen-shake {
+    animation: screenShake 0.3s;
+}
+
+/* Weapon charge effect */
+.charging {
+    animation: chargePulse 0.3s infinite;
+}
+
+@keyframes chargePulse {
+    0%, 100% { 
+        opacity: 0.5; 
+        filter: brightness(1);
+    }
+    50% { 
+        opacity: 1; 
+        filter: brightness(2);
+    }
+}
+
+/* Warp speed effect */
+.warp-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(0, 255, 255, 0.1) 50%, 
+        transparent 100%);
+    animation: warpSpeed 0.5s linear infinite;
+    pointer-events: none;
+    z-index: 30;
+}
+
+@keyframes warpSpeed {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Pixel explosion */
+.pixel-explosion {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    animation: pixelExplode 1s forwards;
+    pointer-events: none;
+}
+
+@keyframes pixelExplode {
+    0% { 
+        transform: translate(0, 0) scale(1); 
+        opacity: 1; 
+    }
+    100% { 
+        transform: translate(var(--tx), var(--ty)) scale(0); 
+        opacity: 0; 
+    }
+}
